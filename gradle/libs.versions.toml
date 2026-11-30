@@ -14,7 +14,7 @@ kotlin = "2.4.21"
 fabric-kotlin = "1.14.2+kotlin.2.4.21"
 
 # https://github.com/Moulberry/MixinConstraints
-mixin-constraints = "1.1.0"
+mixin-constraints = "1.2.0"
 
 # https://github.com/thecatcore/CursedMixinExtensions/tags
 cursed_mixin_extensions = "1.1.0"
