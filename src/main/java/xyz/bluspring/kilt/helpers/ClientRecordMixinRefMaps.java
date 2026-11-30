@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.resource.RenderTargetDescriptor;
 import net.neoforged.neoforge.client.entity.animation.json.AnimationLoader;
 import net.neoforged.neoforge.client.fluid.CustomFluidRenderer;
 import net.neoforged.neoforge.client.fluid.FluidTintSource;
@@ -61,6 +62,9 @@ public interface ClientRecordMixinRefMaps {
 
     Map<ItemModel.BakingContext, ExtendedItemModelBakingContext> EXTENDED_ITEM_MODEL_BAKING_CONTEXT = create();
     record ExtendedItemModelBakingContext(AnimationLoader.PendingAnimations pendingAnimations) {}
+
+    Map<RenderTargetDescriptor, ExtendedRenderTargetDescriptor> EXTENDED_RENDER_TARGET_DESCRIPTOR = create();
+    record ExtendedRenderTargetDescriptor(boolean useStencil) {}
 
     static <K, V> Map<K, V> create() {
         return RecordMixinRefMaps.create();

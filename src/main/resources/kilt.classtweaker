@@ -1632,6 +1632,10 @@ accessible class net/minecraft/world/clock/ServerClockManager$ClockInstance
 accessible class net/minecraft/client/resources/model/ModelBakery$ModelBakerImpl
 accessible class net/minecraft/core/MappedRegistry$TagSet
 
+accessible class com/mojang/blaze3d/opengl/GlDevice
+accessible class com/mojang/blaze3d/opengl/GlRenderPass
+accessible class com/mojang/blaze3d/opengl/GlStateManager$BooleanState
+
 # Kilt's own injected interfaces, these ones are manually inserted for interfaces
 # that can't be automatically generated, such as inner injections.
 transitive-inject-interface net/minecraft/client/gui/components/Button$Builder xyz/bluspring/kilt/injections/client/gui/components/ButtonBuilderInjection
@@ -1674,9 +1678,13 @@ transitive-extend-enum net/minecraft/world/item/UseAnim CUSTOM
 transitive-extend-enum com/mojang/blaze3d/textures/TextureFormat DEPTH24_STENCIL8
 transitive-extend-enum com/mojang/blaze3d/textures/TextureFormat DEPTH32_STENCIL8
 transitive-inject-interface net/minecraft/advancements/Advancement xyz/bluspring/kilt/injections/advancements/AdvancementInjection
+transitive-inject-interface com/mojang/blaze3d/opengl/DirectStateAccess xyz/bluspring/kilt/injections/blaze3d/opengl/DirectStateAccessInjection
+transitive-inject-interface com/mojang/blaze3d/opengl/GlConst xyz/bluspring/kilt/injections/blaze3d/opengl/GlConstInjection
+transitive-inject-interface com/mojang/blaze3d/opengl/GlStateManager xyz/bluspring/kilt/injections/blaze3d/opengl/GlStateManagerInjection
 transitive-inject-interface com/mojang/blaze3d/pipeline/MainTarget xyz/bluspring/kilt/injections/blaze3d/pipeline/MainTargetInjection
 transitive-inject-interface com/mojang/blaze3d/pipeline/RenderPipeline xyz/bluspring/kilt/injections/blaze3d/pipeline/RenderPipelineInjection
 transitive-inject-interface com/mojang/blaze3d/pipeline/RenderTarget xyz/bluspring/kilt/injections/blaze3d/pipeline/RenderTargetInjection
+transitive-inject-interface com/mojang/blaze3d/resource/RenderTargetDescriptor xyz/bluspring/kilt/injections/blaze3d/resource/RenderTargetDescriptorInjection
 transitive-inject-interface com/mojang/blaze3d/systems/CommandEncoderBackend xyz/bluspring/kilt/injections/blaze3d/systems/CommandEncoderBackendInjection
 transitive-inject-interface com/mojang/blaze3d/systems/CommandEncoder xyz/bluspring/kilt/injections/blaze3d/systems/CommandEncoderInjection
 transitive-inject-interface com/mojang/blaze3d/systems/RenderPassBackend xyz/bluspring/kilt/injections/blaze3d/systems/RenderPassBackendInjection

@@ -78,3 +78,7 @@ accessible method net/minecraft/client/gui/screens/MenuScreens getConstructor (L
 accessible class net/minecraft/world/clock/ServerClockManager$ClockInstance
 accessible class net/minecraft/client/resources/model/ModelBakery$ModelBakerImpl
 accessible class net/minecraft/core/MappedRegistry$TagSet
+
+accessible class com/mojang/blaze3d/opengl/GlDevice
+accessible class com/mojang/blaze3d/opengl/GlRenderPass
+accessible class com/mojang/blaze3d/opengl/GlStateManager$BooleanState

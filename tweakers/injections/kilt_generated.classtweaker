@@ -1,8 +1,12 @@
 classTweaker v1 official
 transitive-inject-interface net/minecraft/advancements/Advancement xyz/bluspring/kilt/injections/advancements/AdvancementInjection
+transitive-inject-interface com/mojang/blaze3d/opengl/DirectStateAccess xyz/bluspring/kilt/injections/blaze3d/opengl/DirectStateAccessInjection
+transitive-inject-interface com/mojang/blaze3d/opengl/GlConst xyz/bluspring/kilt/injections/blaze3d/opengl/GlConstInjection
+transitive-inject-interface com/mojang/blaze3d/opengl/GlStateManager xyz/bluspring/kilt/injections/blaze3d/opengl/GlStateManagerInjection
 transitive-inject-interface com/mojang/blaze3d/pipeline/MainTarget xyz/bluspring/kilt/injections/blaze3d/pipeline/MainTargetInjection
 transitive-inject-interface com/mojang/blaze3d/pipeline/RenderPipeline xyz/bluspring/kilt/injections/blaze3d/pipeline/RenderPipelineInjection
 transitive-inject-interface com/mojang/blaze3d/pipeline/RenderTarget xyz/bluspring/kilt/injections/blaze3d/pipeline/RenderTargetInjection
+transitive-inject-interface com/mojang/blaze3d/resource/RenderTargetDescriptor xyz/bluspring/kilt/injections/blaze3d/resource/RenderTargetDescriptorInjection
 transitive-inject-interface com/mojang/blaze3d/systems/CommandEncoderBackend xyz/bluspring/kilt/injections/blaze3d/systems/CommandEncoderBackendInjection
 transitive-inject-interface com/mojang/blaze3d/systems/CommandEncoder xyz/bluspring/kilt/injections/blaze3d/systems/CommandEncoderInjection
 transitive-inject-interface com/mojang/blaze3d/systems/RenderPassBackend xyz/bluspring/kilt/injections/blaze3d/systems/RenderPassBackendInjection

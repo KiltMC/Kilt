@@ -1,8 +1,7 @@
 package xyz.bluspring.kilt.helpers;
 
 /**
- * An annotation to locate which methods have been reimplemented by Porting Lib or related,
- * to add an "implements" on that class.
+ * An annotation to locate which class's static methods are reimplemented in mixin directly.
  */
 public @interface FabricImplemented {
     Class<?> value();
