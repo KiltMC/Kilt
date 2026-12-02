@@ -528,7 +528,7 @@
         "blaze3d.pipeline.TextureTargetInject",
         "blaze3d.platform.DestFactorInject",
         "blaze3d.platform.SourceFactorInject",
-        "blaze3d.platform.TextureUtilMixin",
+        "blaze3d.platform.TextureUtilInject",
         "blaze3d.platform.WindowInject",
         "blaze3d.resource.RenderTargetDescriptorInject",
         "blaze3d.shaders.ShaderTypeInject",
