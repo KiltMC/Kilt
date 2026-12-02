@@ -9,11 +9,14 @@ import com.mojang.blaze3d.opengl.DirectStateAccess;
 import com.mojang.blaze3d.opengl.GlTexture;
 import com.mojang.blaze3d.textures.GpuTexture;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(GlTexture.class)
 public abstract class GlTextureInject {
+    @Shadow protected abstract int createFbo(DirectStateAccess dsa, int depthid);
+
     @Unique private final AtomicBoolean kilt$useStencil = new AtomicBoolean(false);
 
     @WrapMethod(method = "getFbo")
@@ -30,5 +33,15 @@ public abstract class GlTextureInject {
     private void kilt$setFrameBufferStencil(DirectStateAccess instance, int fbo, int color0, int depth, int mipLevel, int bindSlot, Operation<Void> original) {
         instance.kilt$setStencil(this.kilt$useStencil.get());
         original.call(instance, fbo, color0, depth, mipLevel, bindSlot);
+    }
+
+    @Unique
+    private int createFbo(DirectStateAccess dsa, int depthid, boolean useStencil) {
+        try {
+            this.kilt$useStencil.set(useStencil);
+            return this.createFbo(dsa, depthid);
+        } finally {
+            this.kilt$useStencil.set(false);
+        }
     }
 }
