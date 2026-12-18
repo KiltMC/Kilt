@@ -8,3 +8,6 @@
 	path = fml
 	url = https://github.com/KiltMC/FancyModLoader.git
 	branch = 1.21.1
+[submodule "seam"]
+	path = seam
+	url = https://github.com/KiltMC/Seam.git

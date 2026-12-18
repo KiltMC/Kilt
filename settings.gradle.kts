@@ -30,6 +30,12 @@ pluginManagement {
 }
 
 includeBuild("build-logic")
+includeBuild("seam") {
+    dependencySubstitution {
+        substitute(module("xyz.bluspring:seam"))
+            .using(project(":"))
+    }
+}
 
 file("compat").listFiles { file -> file.isDirectory && file.name != ".gradle" && file.name != "build" }.forEach {
     include(":compat:${it.name}")

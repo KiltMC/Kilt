@@ -6,6 +6,11 @@ minivan = "0.5"
 minecraft = "1.21.1"
 neoforge = "21.1.265"
 
+seam = "1.0.0"
+
+[libraries]
+seam = { module = "xyz.bluspring:seam", version.ref = "seam" }
+
 [plugins]
 fabric-loom = { id = "net.fabricmc.fabric-loom-remap", version.ref = "fabric-loom" }
 minivan = { id = "agency.highlysuspect.minivan", version.ref = "minivan" }

@@ -235,6 +235,9 @@ dependencies {
     }
     include(modApi("maven.modrinth:modmenu-badges-lib:${rootProject.property("modmenu_badges_version")}")!!)
 
+    include(libs.seam)
+    api(libs.seam)
+
     // Extra libraries that should be shaded
     cichlidDep("xyz.bluspring.fork:fishflakes:${property("fishflakes_version")}")
     cichlidDep("xyz.bluspring.fork:tiny-json:${property("tinyjson_version")}")
