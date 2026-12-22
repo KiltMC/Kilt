@@ -11,8 +11,8 @@ import org.objectweb.asm.tree.ClassNode
 import org.objectweb.asm.tree.MethodNode
 import xyz.bluspring.kilt.loader.mixin.modifications.KiltMixinModifications
 import xyz.bluspring.kilt.loader.mixin.modifications.ParamPair
-import xyz.bluspring.kilt.loader.remap.MixinHelpers
-import xyz.bluspring.kilt.loader.remap.MixinTypes
+import xyz.bluspring.seam.util.MixinHelpers
+import xyz.bluspring.seam.util.MixinTypes
 import java.lang.reflect.Modifier
 
 data class InjectedShareAccessModifier(

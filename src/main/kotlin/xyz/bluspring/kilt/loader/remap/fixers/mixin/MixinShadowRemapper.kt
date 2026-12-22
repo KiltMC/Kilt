@@ -4,11 +4,11 @@ import org.objectweb.asm.Handle
 import org.objectweb.asm.tree.*
 import xyz.bluspring.kilt.loader.remap.KiltEnhancedRemapper
 import xyz.bluspring.kilt.loader.remap.KiltRemapper
-import xyz.bluspring.kilt.loader.remap.MixinTypes
 import xyz.bluspring.kilt.loader.remap.fixers.EnvironmentLambdaFixer.LAMBDA_CLASS_NAME
 import xyz.bluspring.kilt.loader.remap.fixers.EnvironmentLambdaFixer.LAMBDA_METHOD_DESCRIPTOR
 import xyz.bluspring.kilt.loader.remap.fixers.EnvironmentRemapper
 import xyz.bluspring.kilt.util.KiltHelper
+import xyz.bluspring.seam.util.MixinTypes
 
 // Remap shadow and overwrite
 object MixinShadowRemapper {

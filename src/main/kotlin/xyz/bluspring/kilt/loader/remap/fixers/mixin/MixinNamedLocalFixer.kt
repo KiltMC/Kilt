@@ -8,9 +8,9 @@ import org.objectweb.asm.tree.ClassNode
 import org.objectweb.asm.tree.MethodNode
 import xyz.bluspring.kilt.Kilt
 import xyz.bluspring.kilt.loader.remap.KiltEnhancedRemapper
-import xyz.bluspring.kilt.loader.remap.MixinHelpers
-import xyz.bluspring.kilt.loader.remap.MixinTypes
 import xyz.bluspring.kilt.util.KiltHelper
+import xyz.bluspring.seam.util.MixinHelpers
+import xyz.bluspring.seam.util.MixinTypes
 
 /**
  * Remaps named @[Local] annotations to use ordinals instead.

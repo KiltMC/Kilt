@@ -7,9 +7,9 @@ import org.objectweb.asm.Type
 import org.objectweb.asm.tree.*
 import xyz.bluspring.fork.mm.api.ClassTinkerers
 import xyz.bluspring.kilt.loader.remap.KiltRemapper
-import xyz.bluspring.kilt.loader.remap.MixinTypes
 import xyz.bluspring.kilt.loader.remap.fixers.GenericClassFixer
 import xyz.bluspring.kilt.util.KiltHelper
+import xyz.bluspring.seam.util.MixinTypes
 
 object ModifiedCloneWorkaroundLoader : GenericClassFixer {
 

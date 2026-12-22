@@ -17,7 +17,7 @@ import xyz.bluspring.kilt.Kilt
 import xyz.bluspring.kilt.loader.mixin.modifications.modifiers.AnnotationBasedModifier
 import xyz.bluspring.kilt.loader.mixin.modifications.modifiers.InjectedShareAccessModifier
 import xyz.bluspring.kilt.loader.mixin.modifications.modifiers.ParamAnnotationBasedModifier
-import xyz.bluspring.kilt.loader.remap.MixinTypes
+import xyz.bluspring.seam.util.MixinTypes
 
 class KiltMixinModifier : IExtension {
     override fun checkActive(environment: MixinEnvironment): Boolean {

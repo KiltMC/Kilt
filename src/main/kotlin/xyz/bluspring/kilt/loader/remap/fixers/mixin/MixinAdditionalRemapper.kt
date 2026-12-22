@@ -4,9 +4,9 @@ import net.fabricmc.loader.api.FabricLoader
 import org.objectweb.asm.Opcodes
 import org.objectweb.asm.tree.AnnotationNode
 import org.objectweb.asm.tree.ClassNode
-import xyz.bluspring.kilt.loader.remap.MixinHelpers
-import xyz.bluspring.kilt.loader.remap.MixinTypes
 import xyz.bluspring.kilt.util.KiltHelper
+import xyz.bluspring.seam.util.MixinHelpers
+import xyz.bluspring.seam.util.MixinTypes
 
 object MixinAdditionalRemapper : MixinClassFixer {
     // Able to match: Lpackage/class/name;methodName(BZLother/type/name;)V
