@@ -47,6 +47,7 @@ import xyz.bluspring.knit.loader.util.collect
 import xyz.bluspring.knit.loader.util.concurrent
 import xyz.bluspring.knit.loader.util.launchIn
 import xyz.bluspring.knit.loader.util.onEach
+import xyz.bluspring.seam.MixinModifications
 import xyz.bluspring.seam.util.MixinTypes
 import java.io.File
 import java.nio.file.Path
@@ -149,7 +150,6 @@ object KiltRemapper {
     private val mixinFixers by lazy {
         listOf(
             MixinAdditionalRemapper,
-            MixinStaticMethodFixer,
             MixinDirectModifierFixer,
         )
     }
@@ -496,7 +496,7 @@ object KiltRemapper {
 
                         // we need the info for this for the class writer
                         val classNode = ClassNode(Opcodes.ASM9)
-                        classReader.accept(classNode, 0)
+                        classReader.accept(classNode, ClassReader.EXPAND_FRAMES)
 
                         entryToClassNodes[entry] = classNode
                     } else {
@@ -524,19 +524,34 @@ object KiltRemapper {
                     node.accept(writer)
                     val nodeCopy = ClassReader(writer.toByteArray())
                     val newNode = ClassNode()
-                    nodeCopy.accept(newNode, 0)
+                    nodeCopy.accept(newNode, ClassReader.EXPAND_FRAMES)
                     originalMappings[node.name] = newNode
                 }
             }
 
             val throwable = entryToClassNodes.entries.asFlow().concurrent().runCatching {
                 this.collect { (entry, originalNode) ->
+                    var originalNode = originalNode
+
                     try {
                         val remappedNode = ClassNode(Opcodes.ASM9)
 
                         // only do this on mixin classes, please
                         // We must remap the mixins before actually remapping them to Intermediary, so the names are correct in prod.
                         if (isMixinClass(originalNode)) {
+                            val modified = MixinModifications.applyComplex(originalNode, { type ->
+                                enhancedRemapper.provider.getClassBytes(type.className).map {
+                                    val classReader = ClassReader(it)
+                                    val classNode = ClassNode(Opcodes.ASM9)
+                                    classReader.accept(classNode, ClassReader.EXPAND_FRAMES)
+
+                                    classNode
+                                }.orElse(null)
+                            })
+
+                            if (modified != null)
+                                originalNode = modified
+
                             MixinNamedLocalFixer.fixClass(originalNode, enhancedRemapper)
                             MixinRemapper.remapClass(originalNode, enhancedRemapper, mixinRefmaps.values)
                             MixinShadowRemapper.remapClass(originalNode, enhancedRemapper, originalMappings)

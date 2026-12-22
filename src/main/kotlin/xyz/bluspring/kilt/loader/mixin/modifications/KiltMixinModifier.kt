@@ -3,6 +3,7 @@ package xyz.bluspring.kilt.loader.mixin.modifications
 import com.bawnorton.mixinsquared.reflection.MixinInfoExtension
 import com.bawnorton.mixinsquared.reflection.StateExtension
 import com.bawnorton.mixinsquared.reflection.TargetClassContextExtension
+import org.objectweb.asm.ClassReader
 import org.objectweb.asm.Opcodes
 import org.objectweb.asm.Type
 import org.objectweb.asm.tree.AnnotationNode
@@ -17,6 +18,8 @@ import xyz.bluspring.kilt.Kilt
 import xyz.bluspring.kilt.loader.mixin.modifications.modifiers.AnnotationBasedModifier
 import xyz.bluspring.kilt.loader.mixin.modifications.modifiers.InjectedShareAccessModifier
 import xyz.bluspring.kilt.loader.mixin.modifications.modifiers.ParamAnnotationBasedModifier
+import xyz.bluspring.kilt.loader.remap.KiltRemapper
+import xyz.bluspring.seam.MixinModifications
 import xyz.bluspring.seam.util.MixinTypes
 
 class KiltMixinModifier : IExtension {
@@ -38,8 +41,23 @@ class KiltMixinModifier : IExtension {
                     // Ignore non-Forge mods
                     continue
 
-                val mixinClassNode = mixinInfo.getClassNode(0)
+                var mixinClassNode = mixinInfo.getClassNode(ClassReader.EXPAND_FRAMES)
                 var wasModified = false
+
+                val modifiedClassNode = MixinModifications.applySimple(mixinClassNode, { type ->
+                    KiltRemapper.enhancedRemapper.provider.getClassBytes(type.className).map {
+                        val classReader = ClassReader(it)
+                        val classNode = ClassNode(Opcodes.ASM9)
+                        classReader.accept(classNode, ClassReader.EXPAND_FRAMES)
+
+                        classNode
+                    }.orElse(null)
+                })
+
+                if (modifiedClassNode != null) {
+                    wasModified = true
+                    mixinClassNode = modifiedClassNode
+                }
 
                 val replacedMethods = mutableMapOf<MethodNode, MethodNode>()
 
