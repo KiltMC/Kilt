@@ -7,8 +7,12 @@ import org.objectweb.asm.Opcodes
 import org.objectweb.asm.Type
 import org.objectweb.asm.tree.AnnotationNode
 import org.objectweb.asm.tree.ClassNode
-import xyz.bluspring.kilt.loader.remap.*
+import xyz.bluspring.kilt.loader.remap.KiltEnhancedRemapper
+import xyz.bluspring.kilt.loader.remap.KiltRemapper
+import xyz.bluspring.kilt.loader.remap.MixinRefmap
 import xyz.bluspring.kilt.util.KiltHelper
+import xyz.bluspring.seam.util.MixinHelpers
+import xyz.bluspring.seam.util.MixinTypes
 import java.util.*
 
 // Remaps all mixins and their associated refmaps
