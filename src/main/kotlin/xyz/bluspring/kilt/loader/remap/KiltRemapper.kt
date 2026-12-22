@@ -47,6 +47,7 @@ import xyz.bluspring.knit.loader.util.collect
 import xyz.bluspring.knit.loader.util.concurrent
 import xyz.bluspring.knit.loader.util.launchIn
 import xyz.bluspring.knit.loader.util.onEach
+import xyz.bluspring.seam.util.MixinTypes
 import java.io.File
 import java.nio.file.Path
 import java.nio.file.StandardOpenOption
