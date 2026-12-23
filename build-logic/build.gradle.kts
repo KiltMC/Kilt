@@ -32,4 +32,5 @@ dependencies {
 
     implementation("net.neoforged:neoforge:${libs.versions.neoforge.get()}:installer")
     implementation("net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7")
+    implementation("com.github.javaparser:javaparser-core:3.28.2")
 }

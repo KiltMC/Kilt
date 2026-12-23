@@ -48,6 +48,7 @@ import xyz.bluspring.knit.loader.util.concurrent
 import xyz.bluspring.knit.loader.util.launchIn
 import xyz.bluspring.knit.loader.util.onEach
 import xyz.bluspring.seam.MixinModifications
+import xyz.bluspring.seam.util.CachingTargetClassGetter
 import xyz.bluspring.seam.util.MixinTypes
 import java.io.File
 import java.nio.file.Path
@@ -152,6 +153,18 @@ object KiltRemapper {
             MixinAdditionalRemapper,
             MixinDirectModifierFixer,
         )
+    }
+
+    val classGetter by lazy {
+        CachingTargetClassGetter { type ->
+            enhancedRemapper.provider.getClassBytes(type.className).map {
+                val classReader = ClassReader(it)
+                val classNode = ClassNode(Opcodes.ASM9)
+                classReader.accept(classNode, ClassReader.EXPAND_FRAMES)
+
+                classNode
+            }.orElse(null)
+        }
     }
 
     init {
@@ -539,15 +552,7 @@ object KiltRemapper {
                         // only do this on mixin classes, please
                         // We must remap the mixins before actually remapping them to Intermediary, so the names are correct in prod.
                         if (isMixinClass(originalNode)) {
-                            val modified = MixinModifications.applyComplex(originalNode, { type ->
-                                enhancedRemapper.provider.getClassBytes(type.className).map {
-                                    val classReader = ClassReader(it)
-                                    val classNode = ClassNode(Opcodes.ASM9)
-                                    classReader.accept(classNode, ClassReader.EXPAND_FRAMES)
-
-                                    classNode
-                                }.orElse(null)
-                            })
+                            val modified = MixinModifications.applyComplex(originalNode, classGetter::getClassNode)
 
                             if (modified != null)
                                 originalNode = modified

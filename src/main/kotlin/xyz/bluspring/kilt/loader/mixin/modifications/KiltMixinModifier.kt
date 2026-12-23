@@ -44,15 +44,7 @@ class KiltMixinModifier : IExtension {
                 var mixinClassNode = mixinInfo.getClassNode(ClassReader.EXPAND_FRAMES)
                 var wasModified = false
 
-                val modifiedClassNode = MixinModifications.applySimple(mixinClassNode, { type ->
-                    KiltRemapper.enhancedRemapper.provider.getClassBytes(type.className).map {
-                        val classReader = ClassReader(it)
-                        val classNode = ClassNode(Opcodes.ASM9)
-                        classReader.accept(classNode, ClassReader.EXPAND_FRAMES)
-
-                        classNode
-                    }.orElse(null)
-                })
+                val modifiedClassNode = MixinModifications.applySimple(mixinClassNode, KiltRemapper.classGetter::getClassNode, mixinInfo.priority)
 
                 if (modifiedClassNode != null) {
                     wasModified = true
