@@ -25,6 +25,7 @@ object KiltStaticInjectionFixer {
                         val returnType = Type.getReturnType(methodNode.desc)
 
                         val originalLvt = methodNode.localVariables.toList()
+                        methodNode.localVariables.clear()
                         methodNode.instructions.clear()
 
                         val l0 = Label()
