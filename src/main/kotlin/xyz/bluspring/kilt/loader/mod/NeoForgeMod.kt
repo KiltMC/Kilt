@@ -1,6 +1,7 @@
 package xyz.bluspring.kilt.loader.mod
 
 import cpw.mods.jarhandling.SecureJar
+import net.fabricmc.loader.api.FabricLoader
 import net.neoforged.bus.EventBusErrorMessage
 import net.neoforged.bus.api.BusBuilder
 import net.neoforged.bus.api.Event
@@ -75,6 +76,11 @@ class NeoForgeMod(
     val paths: MutableList<Path>
         get() = mutableListOf<Path>().apply {
             this.add(this@NeoForgeMod.modFile?.toPath() ?: Kilt::class.java.protectionDomain.codeSource.location.toURI().toPath())
+
+            if (FabricLoader.getInstance().isDevelopmentEnvironment) {
+                this.add(Kilt::class.java.protectionDomain.codeSource.location.toURI().toPath().resolve("../../java/test"))
+                this.add(Kilt::class.java.protectionDomain.codeSource.location.toURI().toPath().resolve("../../../resources/test"))
+            }
         }
 
     fun getSecureJar(): Supplier<SecureJar> {
