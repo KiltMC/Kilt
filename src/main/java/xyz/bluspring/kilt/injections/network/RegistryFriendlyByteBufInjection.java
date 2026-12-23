@@ -1,14 +1,13 @@
 package xyz.bluspring.kilt.injections.network;
 
+import java.util.function.Function;
+
 import io.netty.buffer.ByteBuf;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import xyz.bluspring.kilt.util.KiltHelper;
 
-import java.util.function.BiFunction;
-import java.util.function.Function;
-import java.util.function.Supplier;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
 public interface RegistryFriendlyByteBufInjection {
     static Function<ByteBuf, RegistryFriendlyByteBuf> decorator(RegistryAccess registryAccess, ConnectionType connectionType) {
@@ -26,6 +25,12 @@ public interface RegistryFriendlyByteBufInjection {
             original.kilt$setConnectionType(connectionType);
             return original;
         };
+    }
+
+    static RegistryFriendlyByteBuf create(ByteBuf source, RegistryAccess registryAccess, ConnectionType connectionType) {
+        var buf = new RegistryFriendlyByteBuf(source, registryAccess);
+        buf.kilt$setConnectionType(connectionType);
+        return buf;
     }
 
     default ConnectionType getConnectionType() {

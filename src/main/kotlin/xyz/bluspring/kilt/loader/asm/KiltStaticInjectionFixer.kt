@@ -34,6 +34,12 @@ object KiltStaticInjectionFixer {
                         methodNode.visitCode()
 
                         methodNode.visitLabel(l0)
+
+                        if (methodNode.name == $$"kilt$create") {
+                            methodNode.visitTypeInsn(Opcodes.NEW, Type.getReturnType(methodNode.desc).internalName)
+                            methodNode.visitInsn(Opcodes.DUP)
+                        }
+
                         var i = 0
                         for (type in args) {
                             methodNode.visitVarInsn(
@@ -49,7 +55,12 @@ object KiltStaticInjectionFixer {
                             i += type.size
                         }
 
-                        methodNode.visitMethodInsn(Opcodes.INVOKESTATIC, (data.annotationData()["value"]!! as Type).internalName, methodNode.name, methodNode.desc, false)
+                        if (methodNode.name == $$"kilt$create") {
+                            val args = Type.getArgumentTypes(methodNode.desc)
+                            methodNode.visitMethodInsn(Opcodes.INVOKESPECIAL, (data.annotationData()["value"]!! as Type).internalName, "<init>", Type.getMethodDescriptor(Type.VOID_TYPE, *args), false)
+                        } else {
+                            methodNode.visitMethodInsn(Opcodes.INVOKESTATIC, (data.annotationData()["value"]!! as Type).internalName, methodNode.name, methodNode.desc, false)
+                        }
 
                         methodNode.visitLabel(l1)
                         methodNode.visitInsn(

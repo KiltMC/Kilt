@@ -58,6 +58,17 @@ sourceSets {
         resources.exclude("META-INF/MANIFEST.MF") // god dammit neo
     }
 
+    getByName("test") {
+        java.srcDirs("forge/testframework/src/main/java")
+        resources.srcDirs("forge/testframework/src/main/resources")
+
+        java.srcDirs("forge/tests/src/main/java")
+        resources.srcDirs("forge/tests/src/main/resources")
+        java.srcDirs("forge/tests/src/junit/java")
+        resources.srcDirs("forge/tests/src/junit/resources")
+        resources.srcDirs("forge/tests/src/generated/resources")
+    }
+
     getByName("gametest") {
         java.srcDirs("forge/src/test/java")
         resources.srcDir("forge/src/generated_test/resources")
@@ -331,10 +342,15 @@ dependencies {
 
     // Test libraries
     testImplementation("net.fabricmc:fabric-loader-junit:${property("loader_version")}")
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.7.0")
+    testImplementation(platform("org.junit:junit-bom:5.10.2"))
+    testImplementation("org.junit.jupiter:junit-jupiter-params")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.2")
     testImplementation("org.junit.vintage:junit-vintage-engine:5.+")
     testImplementation("org.opentest4j:opentest4j:1.2.0") // needed for junit 5
     testImplementation("org.hamcrest:hamcrest-all:1.3") // needs advanced matching for list order
+    testImplementation(libs.assertj.core)
+    testImplementation("com.google.jimfs:jimfs:1.3.0")
 
     // TODO: this is ONLY FOR ME, DO NOT COMMIT THIS
     modRuntimeOnly("maven.modrinth:farmers-delight-refabricated:1.21.1-3.3.6")
@@ -526,6 +542,8 @@ tasks {
     }
 
     processTestResources {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+
         filesMatching("META-INF/neoforge.mods.toml") {
             this.name = "kilt_neoforge.mods.toml"
         }

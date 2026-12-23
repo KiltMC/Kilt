@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.textures.SpriteContentsConstructor;
 import net.neoforged.neoforge.fluids.FluidType;
 
 import net.minecraft.network.ConnectionProtocol;
@@ -16,4 +17,7 @@ public interface StupidWorkarounds {
     ThreadLocal<PacketFlow> kilt$packetFlow = new ThreadLocal<>();
 
     Map<FluidType, IClientFluidTypeExtensions> kilt$fabricFluidExtensions = Collections.synchronizedMap(new HashMap<>());
+
+    // for SpriteResourceLoaderInject
+    ThreadLocal<SpriteContentsConstructor> kilt$spriteContentsConstructor = new ThreadLocal<>();
 }

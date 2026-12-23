@@ -426,6 +426,26 @@ public abstract class GuiInject implements GuiInjection {
         return Math.max(this.layerManager.getLayerCount(), this.layers.kilt$getLayerCount());
     }
 
+    @Override
+    public int kilt$getLeftHeight() {
+        return leftHeight;
+    }
+
+    @Override
+    public int kilt$getRightHeight() {
+        return rightHeight;
+    }
+
+    @Override
+    public void kilt$setLeftHeight(int value) {
+        this.leftHeight = value;
+    }
+
+    @Override
+    public void kilt$setRightHeight(int value) {
+        this.rightHeight = value;
+    }
+
     @Mixin(Gui.HeartType.class)
     public abstract static class HeartTypeInject implements IExtensibleEnum {
         @ModifyReturnValue(method = "forPlayer", at = @At("RETURN"))

@@ -1,12 +1,9 @@
 // TRACKED HASH: ea137127081f8e3b35dd94c07fdca929038853ea
 package xyz.bluspring.kilt.injects.data.recipes;
 
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeProvider;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.conditions.WithConditions;
 import org.jetbrains.annotations.Nullable;
@@ -15,11 +12,15 @@ import org.spongepowered.asm.mixin.Shadow;
 import xyz.bluspring.kilt.injections.advancements.AdvancementInjection;
 import xyz.bluspring.kilt.injections.data.recipes.RecipeProviderInjection;
 
-import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.recipes.RecipeProvider;
 
 @Mixin(RecipeProvider.class)
-public class RecipeProviderInject implements RecipeProviderInjection {
+public abstract class RecipeProviderInject implements RecipeProviderInjection {
     @Shadow public PackOutput.PathProvider advancementPathProvider;
 
     @Override

@@ -29,6 +29,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.block.LiquidBlockRenderer;
 import net.minecraft.client.renderer.block.ModelBlockRenderer;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
@@ -46,6 +47,10 @@ public abstract class BlockRenderDispatcherInject implements BlockRenderDispatch
     @Shadow public abstract void renderSingleBlock(BlockState blockState, PoseStack poseStack, MultiBufferSource multiBufferSource, int i, int j);
 
     @Shadow public abstract void renderBatched(BlockState blockState, BlockPos blockPos, BlockAndTintGetter blockAndTintGetter, PoseStack poseStack, VertexConsumer vertexConsumer, boolean bl, RandomSource randomSource);
+
+    @Shadow
+    @Final
+    private LiquidBlockRenderer liquidBlockRenderer;
 
     @Inject(method = "<init>", at = @At("TAIL"))
     public void kilt$useForgeModelRenderer(BlockModelShaper blockModelShaper, BlockEntityWithoutLevelRenderer blockEntityWithoutLevelRenderer, BlockColors blockColors, CallbackInfo ci) {
@@ -134,5 +139,10 @@ public abstract class BlockRenderDispatcherInject implements BlockRenderDispatch
             return instance;
 
         return IClientItemExtensions.of(itemStack).getCustomRenderer();
+    }
+
+    @Override
+    public LiquidBlockRenderer getLiquidBlockRenderer() {
+        return this.liquidBlockRenderer;
     }
 }

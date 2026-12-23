@@ -8,8 +8,11 @@ neoforge = "21.1.265"
 
 seam = "1.0.0"
 
+assertj = "3.25.1"
+
 [libraries]
 seam = { module = "xyz.bluspring:seam", version.ref = "seam" }
+assertj_core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
 
 [plugins]
 fabric-loom = { id = "net.fabricmc.fabric-loom-remap", version.ref = "fabric-loom" }
